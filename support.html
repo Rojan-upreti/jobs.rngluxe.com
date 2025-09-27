@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - RNG Luxe</title>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f7;
+            min-height: 100vh;
+            line-height: 1.47;
+            color: #1d1d1f;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0;
+        }
+
+        .nav-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 44px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 600;
+            color: #1d1d1f;
+            text-decoration: none;
+            letter-spacing: -0.022em;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #1d1d1f;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        .client-login-btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .client-login-btn:hover {
+            background: linear-gradient(135deg, #e55a2b 0%, #e0841a 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 88px 0 0;
+            text-align: center;
+            background: #f5f5f7;
+        }
+
+        .hero-content {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.07;
+            letter-spacing: -0.005em;
+            color: #1d1d1f;
+        }
+
+        .hero p {
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #86868b;
+            font-weight: 400;
+            line-height: 1.14;
+        }
+
+        /* Support Options */
+        .support-options {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .support-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .support-card {
+            background: #f5f5f7;
+            padding: 40px;
+            border-radius: 18px;
+            border: 0.5px solid rgba(0, 0, 0, 0.04);
+            text-align: center;
+        }
+
+        .support-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 32px;
+            color: white;
+        }
+
+        .support-card h3 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 16px;
+            line-height: 1.14;
+            letter-spacing: -0.003em;
+        }
+
+        .support-card p {
+            font-size: 17px;
+            color: #86868b;
+            line-height: 1.47;
+            margin-bottom: 24px;
+        }
+
+        .support-btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .support-btn:hover {
+            background: linear-gradient(135deg, #e55a2b 0%, #e0841a 100%);
+            transform: translateY(-1px);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: #1d1d1f;
+            color: white;
+            padding: 80px 0;
+        }
+
+        .faq-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .faq-section h2 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 60px;
+            line-height: 1.08;
+            letter-spacing: -0.003em;
+            text-align: center;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 12px;
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-item h3 {
+            font-size: 21px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .faq-item p {
+            font-size: 15px;
+            color: #86868b;
+            line-height: 1.47;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .contact-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .contact-section h2 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            line-height: 1.08;
+            letter-spacing: -0.003em;
+            color: #1d1d1f;
+        }
+
+        .contact-section p {
+            font-size: 21px;
+            color: #86868b;
+            margin-bottom: 40px;
+            line-height: 1.47;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            text-align: center;
+        }
+
+        .contact-item h3 {
+            font-size: 21px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+        }
+
+        .contact-item p {
+            font-size: 15px;
+            color: #86868b;
+            margin-bottom: 8px;
+        }
+
+        .contact-item a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            color: #e55a2b;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1d1d1f;
+            color: white;
+            padding: 80px 0 40px;
+        }
+
+        .footer-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h4 {
+            font-size: 17px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 20px;
+            letter-spacing: -0.022em;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: #86868b;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b35;
+        }
+
+        .footer-bottom {
+            border-top: 0.5px solid rgba(255, 255, 255, 0.1);
+            padding-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            color: #86868b;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            background: #059669;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .footer-certifications {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 13px;
+            color: #86868b;
+        }
+
+        .footer-certifications span {
+            padding: 4px 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .footer-copyright p {
+            font-size: 15px;
+            color: #86868b;
+            margin: 0;
+        }
+
+        .footer-social {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .social-link {
+            color: #86868b;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #ff6b35;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 21px;
+            }
+
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                text-align: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 0 0;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 19px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer-certifications {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">RNG Luxe</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="use-cases.html">Use Cases</a></li>
+                <li><a href="enterprise.html">Enterprise</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+            <a href="https://rngluxe.com" class="client-login-btn">Client Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Support Center</h1>
+            <p>Get help when you need it with our comprehensive support options</p>
+        </div>
+    </section>
+
+    <!-- Support Options -->
+    <section class="support-options">
+        <div class="support-container">
+            <div class="support-grid">
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>Help Center</h3>
+                    <p>Browse our comprehensive knowledge base with articles, tutorials, and troubleshooting guides.</p>
+                    <a href="help-center.html" class="support-btn">Visit Help Center</a>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Live Chat</h3>
+                    <p>Get instant help from our support team through our live chat system. Available 24/7 for all users.</p>
+                    <a href="#" class="support-btn">Start Chat</a>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Support</h3>
+                    <p>Send us a detailed message and we'll get back to you within 24 hours with a comprehensive response.</p>
+                    <a href="mailto:support@rngluxe.com" class="support-btn">Send Email</a>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Phone Support</h3>
+                    <p>Speak directly with our support team. Available for Enterprise customers and urgent issues.</p>
+                    <a href="tel:+1-555-0123" class="support-btn">Call Now</a>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Screen Share</h3>
+                    <p>Get hands-on help with screen sharing sessions for complex technical issues and setup assistance.</p>
+                    <a href="#" class="support-btn">Schedule Session</a>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Forum</h3>
+                    <p>Connect with other users, share experiences, and get help from the RNG Luxe community.</p>
+                    <a href="#" class="support-btn">Join Community</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="faq-container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>How do I get started with RNG Luxe?</h3>
+                    <p>Getting started is easy! Sign up for an account, complete the onboarding process, and create your first assessment. Our team is here to help you every step of the way.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What types of assessments can I create?</h3>
+                    <p>RNG Luxe supports various assessment types including coding challenges, multiple-choice questions, video interviews, technical tests, and custom scenarios tailored to your needs.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How secure is the platform?</h3>
+                    <p>Security is our top priority. We're SOC 2 Type II compliant, ISO 27001 certified, and GDPR compliant with enterprise-grade encryption and security measures.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Can I integrate with my existing ATS?</h3>
+                    <p>Yes! RNG Luxe integrates seamlessly with popular ATS platforms through our comprehensive API and pre-built connectors for major HR systems.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What support options are available?</h3>
+                    <p>We offer multiple support channels including 24/7 live chat, email support, phone support for Enterprise customers, and a comprehensive help center.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How does the anti-cheating technology work?</h3>
+                    <p>Our advanced AI monitoring includes screen recording, eye tracking, tab switching detection, and background application monitoring to ensure assessment integrity.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Can I customize the assessment experience?</h3>
+                    <p>Absolutely! You can customize branding, assessment flows, scoring criteria, and reporting to match your organization's needs and requirements.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What analytics and reporting are available?</h3>
+                    <p>Get comprehensive insights with candidate performance analytics, assessment completion rates, cheating detection reports, and custom dashboards for your team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="contact-container">
+            <h2>Contact Us</h2>
+            <p>Need personalized assistance? Reach out to our team directly</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>General Support</h3>
+                    <p>For general questions and assistance</p>
+                    <a href="mailto:support@rngluxe.com">support@rngluxe.com</a>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Enterprise Sales</h3>
+                    <p>For enterprise solutions and custom pricing</p>
+                    <a href="mailto:sales@rngluxe.com">sales@rngluxe.com</a>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Technical Support</h3>
+                    <p>For technical issues and API support</p>
+                    <a href="mailto:tech@rngluxe.com">tech@rngluxe.com</a>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Partnership</h3>
+                    <p>For partnership and integration opportunities</p>
+                    <a href="mailto:partners@rngluxe.com">partners@rngluxe.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>RNG Luxe</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="use-cases.html">Use Cases</a>
+                        <a href="enterprise.html">Enterprise</a>
+                        <a href="resources.html">Resources</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Use Cases</h4>
+                    <div class="footer-links">
+                        <a href="use-cases.html#technical-hiring">Technical Hiring</a>
+                        <a href="use-cases.html#sales-recruitment">Sales Recruitment</a>
+                        <a href="use-cases.html#remote-assessments">Remote Assessments</a>
+                        <a href="use-cases.html#bulk-screening">Bulk Screening</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Enterprise</h4>
+                    <div class="footer-links">
+                        <a href="enterprise.html">Enterprise Solutions</a>
+                        <a href="security.html">Security</a>
+                        <a href="vendor-profile.html">Vendor Profile</a>
+                        <a href="team.html">Our Team</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <div class="footer-links">
+                        <a href="manifesto.html">Manifesto</a>
+                        <a href="help-center.html">Help Center</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <div class="footer-links">
+                        <a href="help-center.html">Help Center</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <div class="footer-links">
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="data-processing.html">Data Processing Agreement</a>
+                        <a href="subprocessors.html">Subprocessors</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-status">
+                    <span class="status-indicator"></span>
+                    <span>All systems operational</span>
+                </div>
+                <div class="footer-certifications">
+                    <span>SOC 2 Type 1</span>
+                    <span>SOC 2 Type 2</span>
+                    <span>ISO 27001</span>
+                    <span>GDPR</span>
+                    <span>CCPA</span>
+                    <span>HIPAA</span>
+                </div>
+                <div class="footer-copyright">
+                    <p>© 2025 RNG Luxe. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-link">Follow us on Twitter</a>
+                    <a href="#" class="social-link">Join us on Discord</a>
+                    <a href="#" class="social-link">Follow us on Instagram</a>
+                    <a href="#" class="social-link">Follow us on GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

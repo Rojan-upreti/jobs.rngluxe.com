@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Listings - RNG Luxe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f7;
+            height: 100vh;
+            overflow: hidden;
+            color: #1d1d1f;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            padding: 0;
+            border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            height: 44px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 600;
+            color: #1d1d1f;
+            text-decoration: none;
+            letter-spacing: -0.022em;
+            margin-left: 22px;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            margin-right: 22px;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, #e55a2b 0%, #e0841a 100%);
+            transform: translateY(-1px);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-right: 22px;
+        }
+
+        .client-login-btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .client-login-btn:hover {
+            background: linear-gradient(135deg, #e55a2b 0%, #e0841a 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .main-container {
+            display: flex;
+            height: calc(100vh - 80px);
+            gap: 0;
+        }
+
+        .sidebar {
+            width: 400px;
+            background: #ffffff;
+            border-right: 0.5px solid rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .search-filters {
+            margin-bottom: 20px;
+            background: #f5f5f7;
+            padding: 20px;
+            border-radius: 12px;
+            border: 0.5px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .filter-group {
+            margin-bottom: 16px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #1d1d1f;
+            font-size: 15px;
+            letter-spacing: -0.022em;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d2d2d7;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: white;
+            font-family: inherit;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .job-list {
+            flex: 1;
+        }
+
+        .job-item {
+            padding: 20px;
+            border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            background: white;
+            border: 0.5px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .job-item:hover {
+            background: #f5f5f7;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .job-item.active {
+            background: #fff4f0;
+            border-color: #ff6b35;
+            border-left: 3px solid #ff6b35;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.15);
+        }
+
+        .job-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 6px;
+            line-height: 1.47;
+            letter-spacing: -0.022em;
+        }
+
+        .job-company {
+            color: #ff6b35;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .job-location {
+            color: #86868b;
+            font-size: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .job-type {
+            display: inline-block;
+            background: #e8f5e8;
+            color: #166534;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .job-type.internship {
+            background: #fff3e0;
+            color: #92400e;
+        }
+
+        .job-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .job-posted {
+            color: #86868b;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .job-salary {
+            color: #059669;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .content-area {
+            flex: 1;
+            background: white;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .job-details {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .job-header {
+            border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .job-details .job-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+            line-height: 1.25;
+            letter-spacing: -0.003em;
+        }
+
+        .job-details .job-company {
+            font-size: 21px;
+            color: #ff6b35;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .job-info {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #86868b;
+            font-weight: 400;
+            font-size: 15px;
+        }
+
+        .info-item i {
+            color: #ff6b35;
+            font-size: 15px;
+        }
+
+        .apply-section {
+            background: #f5f5f7;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 0.5px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .apply-btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .apply-btn:hover {
+            background: linear-gradient(135deg, #e55a2b 0%, #e0841a 100%);
+            transform: translateY(-1px);
+        }
+
+        .job-description {
+            line-height: 1.47;
+            color: #1d1d1f;
+        }
+
+        .job-description h3 {
+            color: #1d1d1f;
+            margin: 20px 0 12px 0;
+            font-size: 21px;
+            font-weight: 600;
+            letter-spacing: -0.022em;
+        }
+
+        .job-description ul {
+            margin: 12px 0 12px 20px;
+        }
+
+        .job-description li {
+            margin-bottom: 8px;
+            color: #86868b;
+            font-size: 15px;
+        }
+
+        .no-selection {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #86868b;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .no-selection i {
+            font-size: 48px;
+            color: #d2d2d7;
+            margin-bottom: 16px;
+        }
+
+        .no-selection h3 {
+            margin-bottom: 8px;
+            font-size: 21px;
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+
+        .no-selection p {
+            font-size: 15px;
+            opacity: 0.8;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #6366f1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: 40vh;
+                padding: 16px;
+            }
+            
+            .content-area {
+                height: 60vh;
+                padding: 16px;
+            }
+
+            .header {
+                padding: 0;
+            }
+
+            .job-details .job-title {
+                font-size: 28px;
+            }
+
+            .job-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .search-filters {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar {
+                height: 35vh;
+            }
+            
+            .content-area {
+                height: 65vh;
+            }
+
+            .job-details .job-title {
+                font-size: 24px;
+            }
+
+            .apply-section {
+                padding: 16px;
+            }
+
+            .job-item {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">RNG Luxe</div>
+        <div class="header-actions">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Search
+            </a>
+            <a href="https://rngluxe.com" class="client-login-btn">Client Login</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="search-filters">
+                <h3 style="margin-bottom: 1rem; color: #1f2937; font-weight: 600;">Filter Jobs</h3>
+                <div class="filter-group">
+                    <label for="filterTitle">Job Title</label>
+                    <input type="text" id="filterTitle" placeholder="Filter by title">
+                </div>
+                <div class="filter-group">
+                    <label for="filterLocation">Location</label>
+                    <input type="text" id="filterLocation" placeholder="Filter by location">
+                </div>
+                <div class="filter-group">
+                    <label for="filterType">Job Type</label>
+                    <select id="filterType">
+                        <option value="">All Types</option>
+                        <option value="full-time">Full Time</option>
+                        <option value="part-time">Part Time</option>
+                        <option value="contract">Contract</option>
+                        <option value="internship">Internship</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="job-list" id="jobList">
+                <!-- Job items will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div id="jobDetails">
+                <div class="no-selection">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Select a job to view details</h3>
+                    <p>Choose a job from the list to see full details and apply</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample job data
+        const jobs = [
+            {
+                id: 1,
+                title: "Senior Software Engineer",
+                company: "TechCorp Inc.",
+                location: "San Francisco, CA",
+                type: "full-time",
+                salary: "$120,000 - $180,000",
+                posted: "2 days ago",
+                description: "We are looking for a Senior Software Engineer to join our growing team. You will be responsible for designing and implementing scalable web applications.",
+                requirements: [
+                    "5+ years of experience in software development",
+                    "Strong knowledge of JavaScript, React, and Node.js",
+                    "Experience with cloud platforms (AWS, Azure, or GCP)",
+                    "Bachelor's degree in Computer Science or related field"
+                ],
+                responsibilities: [
+                    "Design and develop web applications",
+                    "Collaborate with cross-functional teams",
+                    "Mentor junior developers",
+                    "Participate in code reviews"
+                ]
+            },
+            {
+                id: 2,
+                title: "Marketing Intern",
+                company: "StartupXYZ",
+                location: "New York, NY",
+                type: "internship",
+                salary: "$3,000/month",
+                posted: "1 week ago",
+                description: "Join our marketing team as an intern and gain hands-on experience in digital marketing, content creation, and campaign management.",
+                requirements: [
+                    "Currently enrolled in Marketing or related field",
+                    "Basic knowledge of social media platforms",
+                    "Strong written and verbal communication skills",
+                    "Creative thinking and attention to detail"
+                ],
+                responsibilities: [
+                    "Assist with social media content creation",
+                    "Support email marketing campaigns",
+                    "Conduct market research",
+                    "Help organize marketing events"
+                ]
+            },
+            {
+                id: 3,
+                title: "Product Manager",
+                company: "InnovateTech",
+                location: "Remote",
+                type: "full-time",
+                salary: "$100,000 - $140,000",
+                posted: "3 days ago",
+                description: "We're seeking a Product Manager to drive product strategy and work closely with engineering and design teams.",
+                requirements: [
+                    "3+ years of product management experience",
+                    "Strong analytical and problem-solving skills",
+                    "Experience with agile development methodologies",
+                    "Excellent communication and leadership skills"
+                ],
+                responsibilities: [
+                    "Define product roadmap and strategy",
+                    "Work with engineering teams on feature development",
+                    "Analyze user feedback and market data",
+                    "Coordinate with stakeholders across the organization"
+                ]
+            },
+            {
+                id: 4,
+                title: "UX Designer",
+                company: "DesignStudio",
+                location: "Los Angeles, CA",
+                type: "full-time",
+                salary: "$80,000 - $120,000",
+                posted: "5 days ago",
+                description: "Join our design team to create beautiful and intuitive user experiences for our products.",
+                requirements: [
+                    "3+ years of UX/UI design experience",
+                    "Proficiency in Figma, Sketch, or Adobe Creative Suite",
+                    "Strong portfolio demonstrating user-centered design",
+                    "Experience with user research and testing"
+                ],
+                responsibilities: [
+                    "Create wireframes, prototypes, and high-fidelity designs",
+                    "Conduct user research and usability testing",
+                    "Collaborate with product and engineering teams",
+                    "Maintain design systems and style guides"
+                ]
+            },
+            {
+                id: 5,
+                title: "Data Science Intern",
+                company: "DataCorp",
+                location: "Boston, MA",
+                type: "internship",
+                salary: "$2,500/month",
+                posted: "1 week ago",
+                description: "Gain hands-on experience in data science and machine learning while working on real-world projects.",
+                requirements: [
+                    "Currently pursuing degree in Data Science, Statistics, or related field",
+                    "Basic knowledge of Python and SQL",
+                    "Familiarity with machine learning concepts",
+                    "Strong analytical and problem-solving skills"
+                ],
+                responsibilities: [
+                    "Analyze large datasets to extract insights",
+                    "Develop machine learning models",
+                    "Create data visualizations and reports",
+                    "Collaborate with data science team on projects"
+                ]
+            }
+        ];
+
+        let filteredJobs = [...jobs];
+        let selectedJobId = null;
+
+        // Initialize the page
+        function init() {
+            const searchParams = JSON.parse(localStorage.getItem('searchParams') || '{}');
+            const jobType = localStorage.getItem('jobType') || 'jobs';
+            
+            // Apply search filters
+            if (searchParams.jobTitle) {
+                document.getElementById('filterTitle').value = searchParams.jobTitle;
+            }
+            if (searchParams.location) {
+                document.getElementById('filterLocation').value = searchParams.location;
+            }
+            if (searchParams.category) {
+                // You could add category filtering here
+            }
+
+            // Filter by job type
+            if (jobType === 'internships') {
+                filteredJobs = jobs.filter(job => job.type === 'internship');
+                document.getElementById('filterType').value = 'internship';
+            }
+
+            renderJobList();
+            setupEventListeners();
+        }
+
+        function renderJobList() {
+            const jobList = document.getElementById('jobList');
+            jobList.innerHTML = '';
+
+            if (filteredJobs.length === 0) {
+                jobList.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #6b7280;">
+                        <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem; color: #d1d5db;"></i>
+                        <h3 style="margin-bottom: 0.5rem; color: #374151;">No jobs found</h3>
+                        <p>Try adjusting your search filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredJobs.forEach(job => {
+                const jobElement = document.createElement('div');
+                jobElement.className = `job-item ${selectedJobId === job.id ? 'active' : ''}`;
+                jobElement.onclick = () => selectJob(job.id);
+
+                jobElement.innerHTML = `
+                    <div class="job-title">${job.title}</div>
+                    <div class="job-company">${job.company}</div>
+                    <div class="job-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        ${job.location}
+                    </div>
+                    <div class="job-meta">
+                        <span class="job-type ${job.type}">${job.type.replace('-', ' ')}</span>
+                        <span class="job-posted">${job.posted}</span>
+                    </div>
+                    <div class="job-salary">${job.salary}</div>
+                `;
+
+                jobList.appendChild(jobElement);
+            });
+        }
+
+        function selectJob(jobId) {
+            selectedJobId = jobId;
+            const job = jobs.find(j => j.id === jobId);
+            
+            if (job) {
+                renderJobDetails(job);
+                renderJobList(); // Re-render to update active state
+            }
+        }
+
+        function renderJobDetails(job) {
+            const jobDetails = document.getElementById('jobDetails');
+            
+            jobDetails.innerHTML = `
+                <div class="job-details">
+                    <div class="job-header">
+                        <h1 class="job-title">${job.title}</h1>
+                        <div class="job-company">${job.company}</div>
+                        <div class="job-info">
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${job.location}</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>${job.type.replace('-', ' ')}</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Posted ${job.posted}</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span>${job.salary}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="apply-section">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h3 style="margin: 0; color: #1f2937; font-weight: 600;">Ready to Apply?</h3>
+                            <span style="color: #6b7280; font-size: 0.875rem;">Quick application process</span>
+                        </div>
+                        <button class="apply-btn" onclick="applyForJob(${job.id})">
+                            <i class="fas fa-paper-plane"></i>
+                            Apply Now
+                        </button>
+                    </div>
+
+                    <div class="job-description">
+                        <h3>About This Role</h3>
+                        <p style="font-size: 1.125rem; line-height: 1.7; color: #4b5563; margin-bottom: 2rem;">${job.description}</p>
+
+                        <h3>What We're Looking For</h3>
+                        <ul>
+                            ${job.requirements.map(req => `<li>${req}</li>`).join('')}
+                        </ul>
+
+                        <h3>What You'll Do</h3>
+                        <ul>
+                            ${job.responsibilities.map(resp => `<li>${resp}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setupEventListeners() {
+            document.getElementById('filterTitle').addEventListener('input', filterJobs);
+            document.getElementById('filterLocation').addEventListener('input', filterJobs);
+            document.getElementById('filterType').addEventListener('change', filterJobs);
+        }
+
+        function filterJobs() {
+            const titleFilter = document.getElementById('filterTitle').value.toLowerCase();
+            const locationFilter = document.getElementById('filterLocation').value.toLowerCase();
+            const typeFilter = document.getElementById('filterType').value;
+
+            filteredJobs = jobs.filter(job => {
+                const matchesTitle = job.title.toLowerCase().includes(titleFilter);
+                const matchesLocation = job.location.toLowerCase().includes(locationFilter);
+                const matchesType = !typeFilter || job.type === typeFilter;
+                
+                return matchesTitle && matchesLocation && matchesType;
+            });
+
+            selectedJobId = null;
+            renderJobList();
+            document.getElementById('jobDetails').innerHTML = `
+                <div class="no-selection">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Select a job to view details</h3>
+                    <p>Choose a job from the list to see full details and apply</p>
+                </div>
+            `;
+        }
+
+        function applyForJob(jobId) {
+            const job = jobs.find(j => j.id === jobId);
+            if (job) {
+                // Create a modern notification
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+                    color: white;
+                    padding: 1rem 1.5rem;
+                    border-radius: 12px;
+                    box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+                    z-index: 10000;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                    font-weight: 600;
+                    animation: slideIn 0.3s ease;
+                `;
+                
+                notification.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    Application submitted for ${job.title} at ${job.company}!
+                `;
+                
+                // Add animation keyframes
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 4 seconds
+                setTimeout(() => {
+                    notification.style.animation = 'slideIn 0.3s ease reverse';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 4000);
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
